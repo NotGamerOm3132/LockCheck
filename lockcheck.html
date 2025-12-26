@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LockCheck | Password Strength Analyzer</title>
+    <link rel="stylesheet" href="css/lockcheck.css">
+    <!-- Meta (good habit for projects) -->
+    <meta name="description" content="LockCheck is a lightweight password strength analyzer that helps users create secure passwords in real time.">
+</head>
+
+<body class="light-theme">
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-left">
+            <h2 class="logo">LockCheck</h2>
+        </div>
+
+        <nav class="nav-center">
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-right">
+            <button class="nav-theme-btn" id="theme-change">🌙</button>
+        </div>
+    </header>
+
+    <hr>
+
+    <!-- HERO -->
+    <main>
+        <section class="hero">
+            <h1>LockCheck</h1>
+            <p>
+                A fast and secure password strength analyzer that helps users
+                create stronger, safer passwords.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#checker" class="btn-primary">Try LockCheck</a>
+                <a href="#features" class="btn-secondary">Learn More</a>
+            </div>
+        </section>
+
+        <!-- PASSWORD CHECKER -->
+        <section id="checker" class="checker">
+            <h2>Check Your Password</h2>
+            <p>Enter a password below to instantly analyze its strength.</p>
+
+            <input type="password" placeholder="Enter your password" id="passwordInput">
+            <p id="result"></p>
+            <div class="strength-indicator">
+                <!-- strength meter / text goes here -->
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section id="features" class="features">
+            <h2>Key Features</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Real-Time Analysis</h3>
+                    <p>Instant feedback as you type your password.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Security-Focused</h3>
+                    <p>Detects weak patterns and common vulnerabilities.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Client-Side Only</h3>
+                    <p>No data is sent to a server. Your password stays private.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section id="how-it-works" class="how-it-works">
+            <h2>How LockCheck Works</h2>
+            <p>
+                LockCheck evaluates password length, character diversity,
+                and common attack patterns to determine overall strength.
+            </p>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="about">
+            <h2>About LockCheck</h2>
+            <p>
+                LockCheck was built as a front-end security project to promote
+                better password habits and awareness.
+            </p>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta">
+            <h2>Build Safer Passwords</h2>
+            <p>Try LockCheck and take the first step toward better security.</p><br>
+            <a href="#checker" class="btn-primary">Get Started</a>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2025 LockCheck. Built by Gin Ichimaru.</p>
+    </footer>
+    <script src="js/lockcheck.js"></script>
+<script>
+    const input = document.getElementById("passwordInput");
+    const result = document.getElementById("result");
+
+    input.addEventListener("input", () => {
+        result.textContent = checkStrength(input.value);
+    });
+</script>
+
+</body>
+</html>

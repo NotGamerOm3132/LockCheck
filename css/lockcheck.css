@@ -1,0 +1,308 @@
+/* =======================
+   ROOT VARIABLES
+======================= */
+:root {
+    --bg: #0f172a;
+    --surface: #161e2e;
+    --txt-color: #e5e7eb;
+    --text-muted: #94a3b8;
+    --accent: #22d3ee;
+
+    --gradient-primary: linear-gradient(
+        135deg,
+        #22d3ee,
+        #38bdf8,
+        #818cf8
+    );
+}
+body.light-theme {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --txt-color: #0f172a;
+    --text-muted: #475569;
+    --accent: #0ea5e9;
+
+    --gradient-primary: linear-gradient(
+        135deg,
+        #38bdf8,
+        #22d3ee,
+        #0ea5e9
+    );
+}
+
+
+/* =======================
+   GLOBAL RESET
+======================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--txt-color);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+}
+
+/* =======================
+   NAVBAR
+======================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2.5rem;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: var(--txt-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.nav-theme-btn {
+    background: none;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-theme-btn:hover {
+    background-color: var(--accent);
+    color: var(--bg);
+    transform: rotate(15deg);
+}
+
+/* =======================
+   HR
+======================= */
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--accent),
+        transparent
+    );
+    margin: 0 2.5rem;
+    animation: hrReveal 1s ease forwards;
+}
+
+@keyframes hrReveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* =======================
+   SECTIONS (ANIMATION BASE)
+======================= */
+section {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.8s ease forwards;
+}
+
+.hero { animation-delay: 0.2s; }
+.checker { animation-delay: 0.4s; }
+.features { animation-delay: 0.6s; }
+.how-it-works { animation-delay: 0.8s; }
+.about { animation-delay: 1s; }
+.cta { animation-delay: 1.2s; }
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =======================
+   HERO
+======================= */
+.hero {
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 2rem;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+}
+
+/* =======================
+   BUTTONS
+======================= */
+.btn-primary,
+.btn-secondary {
+    text-decoration: none;
+    padding: 0.6rem 1.6rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.btn-secondary {
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 10px 30px rgba(34, 211, 238, 0.25);
+}
+
+/* =======================
+   CHECKER
+======================= */
+.checker {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.checker input {
+    margin-top: 1.5rem;
+    padding: 0.7rem 1rem;
+    width: 280px;
+    border-radius: 6px;
+    border: 1px solid var(--accent);
+    background: var(--surface);
+    color: var(--txt-color);
+}
+
+/* =======================
+   FEATURES
+======================= */
+.features {
+    padding: 4rem 2.5rem;
+    text-align: center;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.feature-card {
+    background: var(--surface);
+    padding: 1.8rem;
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(34, 211, 238, 0.25);
+}
+
+/* =======================
+   TEXT SECTIONS
+======================= */
+.how-it-works,
+.about {
+    text-align: center;
+    padding: 3.5rem 2rem;
+}
+
+.how-it-works p,
+.about p {
+    max-width: 700px;
+    margin: 1rem auto 0;
+    color: var(--text-muted);
+}
+
+/* =======================
+   CTA
+======================= */
+.cta {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+/* =======================
+   FOOTER
+======================= */
+.footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    animation-delay: 1.4s;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--txt-color);
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease;
+}
+
+.navbar,
+.feature-card,
+.footer,
+.checker input {
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.btn-primary,
+.btn-secondary,
+.nav-theme-btn {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.btn-primary {
+    background-size: 200% 200%;
+    transition: background-position 0.6s ease;
+}
+
+body.light-theme .btn-primary {
+    background-position: right center;
+}
+
